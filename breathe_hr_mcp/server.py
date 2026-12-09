@@ -304,6 +304,74 @@ async def get_departments() -> Dict[str, Any]:
     """
     return await breathe_hr_request("departments")
 
+@mcp.tool
+async def list_expenses(
+    page: int = 1,
+    per_page: int = 50,
+    employee_id: Optional[int] = None,
+    show_claimed: bool = False
+) -> Dict[str, Any]:
+    """
+    Get employee expense records from Breathe HR
+
+    Args:
+        page: Page number for pagination (default: 1)
+        per_page: Number of expenses per page (default: 50, max: 100)
+        employee_id: Filter by specific employee ID
+        show_claimed: Include expenses already submitted in a claim (default: False, unclaimed only)
+
+    Returns:
+        Dict containing employee expense records
+    """
+    params: Dict[str, Any] = {
+        "page": page,
+        "per_page": min(per_page, 100),
+        "show_claimed": str(show_claimed).lower()
+    }
+    if employee_id:
+        params["employee_id"] = employee_id
+
+    return await breathe_hr_request("employee_expenses", params=params)
+
+@mcp.tool
+async def get_expense(expense_id: int) -> Dict[str, Any]:
+    """
+    Get a single employee expense record
+
+    Args:
+        expense_id: The unique ID of the expense
+
+    Returns:
+        Dict containing the expense details
+    """
+    return await breathe_hr_request(f"employee_expenses/{expense_id}")
+
+@mcp.tool
+async def list_expense_claims(
+    page: int = 1,
+    per_page: int = 50,
+    employee_id: Optional[int] = None
+) -> Dict[str, Any]:
+    """
+    Get employee expense claims (submitted groups of expenses) from Breathe HR
+
+    Args:
+        page: Page number for pagination (default: 1)
+        per_page: Number of claims per page (default: 50, max: 100)
+        employee_id: Filter by specific employee ID
+
+    Returns:
+        Dict containing expense claims and their status
+    """
+    params: Dict[str, Any] = {
+        "page": page,
+        "per_page": min(per_page, 100)
+    }
+    if employee_id:
+        params["employee_id"] = employee_id
+
+    return await breathe_hr_request("employee_expense_claims", params=params)
+
 def create_app():
     """Create FastAPI app with MCP integration"""
     # Get the MCP HTTP app
