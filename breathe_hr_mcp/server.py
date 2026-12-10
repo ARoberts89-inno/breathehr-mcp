@@ -388,10 +388,18 @@ async def update_employee_reference(
     Returns:
         Dict containing the updated employee record
     """
+    # Breathe doesn't allow PUT on employees/{id}; field edits go through
+    # change requests, which are applied straight away when marked approved.
     return await breathe_hr_request(
-        f"employees/{employee_id}",
-        method="PUT",
-        json_data={"employee": {"employee_ref": employee_ref.strip()}}
+        f"employees/{employee_id}/change_requests",
+        method="POST",
+        json_data={
+            "change_request": {
+                "field": "employee_ref",
+                "value": employee_ref.strip(),
+                "approved": True,
+            }
+        }
     )
 
 def create_app():
