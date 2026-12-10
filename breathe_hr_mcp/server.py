@@ -402,6 +402,36 @@ async def update_employee_reference(
         }
     )
 
+@mcp.tool
+async def update_employee_location(
+    employee_id: int,
+    location_id: int,
+    field_name: str = "company_location_id"
+) -> Dict[str, Any]:
+    """
+    Set the location on a Breathe HR employee record.
+    Only the location is changed; every other field on the record is left as it is.
+
+    Args:
+        employee_id: The unique Breathe HR ID of the employee
+        location_id: The Breathe HR ID of the company location
+        field_name: The change-request field name for location (default: company_location_id)
+
+    Returns:
+        Dict containing the updated employee record
+    """
+    return await breathe_hr_request(
+        f"employees/{employee_id}/change_requests",
+        method="POST",
+        json_data={
+            "change_request": {
+                "field": field_name,
+                "value": str(location_id),
+                "approved": True,
+            }
+        }
+    )
+
 def create_app():
     """Create FastAPI app with MCP integration"""
     # Get the MCP HTTP app
