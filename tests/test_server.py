@@ -289,6 +289,24 @@ class TestMCPTools:
         mock_breathe_hr_request.assert_called_once_with("account")
         assert result == mock_response
 
+    @pytest.mark.asyncio
+    async def test_update_employee_reference(self, mock_breathe_hr_request):
+        """Test update_employee_reference sends only employee_ref via PUT"""
+        mock_response = {"employees": [{"id": 1, "employee_ref": "1018"}]}
+        mock_breathe_hr_request.return_value = mock_response
+
+        from breathe_hr_mcp.server import update_employee_reference
+
+        fn = getattr(update_employee_reference, "fn", update_employee_reference)
+        result = await fn(employee_id=1, employee_ref=" 1018 ")
+
+        mock_breathe_hr_request.assert_called_once_with(
+            "employees/1",
+            method="PUT",
+            json_data={"employee": {"employee_ref": "1018"}}
+        )
+        assert result == mock_response
+
 
 class TestFastAPIApp:
     """Test FastAPI application"""
