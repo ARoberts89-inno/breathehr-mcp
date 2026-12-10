@@ -150,25 +150,25 @@ Try these example queries:
 
 ## What You Can Access
 
-This MCP server provides **secure access** to your Breathe HR data:
+The server has one tool for every endpoint in the [Breathe HR API](https://developer.breathehr.com/examples), plus a few shortcuts.
 
-| **Data Type** | **What You Can Do** |
-|---------------|-------------------|
-| **👥 Employees** | List, search, view details, filter by department/status |
-| **🏖️ Absences** | View leave records, filter by dates/types, create requests |
-| **🏢 Company** | Access account information and settings |
-| **📋 Departments** | List organizational structure and teams |
+| **Area** | **Tools** |
+|---|---|
+| **Account** | `get_account_info` |
+| **Employees** | `list_employees`, `get_employee`, `search_employees`, `create_employee`, `list_employee_jobs`, `list_employee_holiday_years` |
+| **Editing employees** | `create_change_request`, `approve_change_request`, `list_change_requests`, `list_employee_change_requests`, `update_employee_reference`, `update_employee_location` |
+| **Company setup** | `get_departments`, `list_divisions`, `list_locations`, `list_working_patterns`, `list_holiday_allowances`, `list_statutory_holiday_countries`, `list_other_leave_reasons`, `list_company_training_types`, `list_company_documents`, `list_company_projects`, `get_company_project` |
+| **Absences** | `list_absences`, `get_employee_absences`, `list_department_absences`, `cancel_absence` |
+| **Leave requests** | `list_leave_requests`, `get_leave_request`, `get_leave_request_cancelling`, `list_employee_leave_requests`, `list_department_leave_requests`, `create_leave_request`, `approve_leave_request`, `reject_leave_request` |
+| **Sickness** | `list_sicknesses`, `list_employee_sicknesses`, `create_sickness`, `update_sickness`, `delete_sickness` |
+| **Pay & benefits** | `list_salaries`, `list_employee_salaries`, `list_department_salaries`, `list_bonuses`, `list_employee_bonuses`, `list_department_bonuses`, `list_benefits`, `list_employee_benefits`, `list_department_benefits` |
+| **Expenses** | `list_expenses`, `get_expense`, `create_expense`, `update_expense`, `delete_expense`, `list_expense_claims`, `get_expense_claim`, `create_expense_claim`, `approve_or_reject_expense_claim`, `delete_expense_claim` |
+| **Training** | `list_training_courses`, `create_training_course`, `update_training_course`, `delete_training_course` |
 
-**Available Tools:**
-- `list_employees` - Get paginated employee list with filters
-- `get_employee` - Get detailed employee information
-- `search_employees` - Search employees by query
-- `list_absences` - Get absence records with filtering
-- `create_leave_request` - Submit new leave requests
-- `get_employee_absences` - Get absences for specific employee
-- `get_account_info` - Get company account details
-- `get_departments` - List all departments
-- `update_employee_reference` - Set an employee's reference number (employee_ref) only
+Notes:
+- Breathe HR does not allow editing an employee record directly. Fields are changed through change requests; `update_employee_reference`, `update_employee_location` and `create_change_request(approved=True)` apply the change immediately.
+- `search_employees` pages through all employees and matches name, email, job title or reference locally, because Breathe HR has no search endpoint.
+- `delete_*` tools permanently remove records.
 
 ## Troubleshooting
 
