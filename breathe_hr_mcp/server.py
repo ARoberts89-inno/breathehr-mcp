@@ -372,6 +372,28 @@ async def list_expense_claims(
 
     return await breathe_hr_request("employee_expense_claims", params=params)
 
+@mcp.tool
+async def update_employee_reference(
+    employee_id: int,
+    employee_ref: str
+) -> Dict[str, Any]:
+    """
+    Set the reference number (employee_ref) on a Breathe HR employee record.
+    Only this one field is changed; every other field on the record is left as it is.
+
+    Args:
+        employee_id: The unique Breathe HR ID of the employee
+        employee_ref: The new reference value (an empty string clears it)
+
+    Returns:
+        Dict containing the updated employee record
+    """
+    return await breathe_hr_request(
+        f"employees/{employee_id}",
+        method="PUT",
+        json_data={"employee": {"employee_ref": employee_ref.strip()}}
+    )
+
 def create_app():
     """Create FastAPI app with MCP integration"""
     # Get the MCP HTTP app

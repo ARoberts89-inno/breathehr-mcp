@@ -168,6 +168,7 @@ This MCP server provides **secure access** to your Breathe HR data:
 - `get_employee_absences` - Get absences for specific employee
 - `get_account_info` - Get company account details
 - `get_departments` - List all departments
+- `update_employee_reference` - Set an employee's reference number (employee_ref) only
 
 ## Troubleshooting
 
